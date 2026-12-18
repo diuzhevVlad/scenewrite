@@ -1,8 +1,8 @@
 """Run inside Blender to build editable boxes and calibrated cameras."""
 import argparse
 import json
-from pathlib import Path
 import sys
+from pathlib import Path
 
 import bpy
 import numpy as np

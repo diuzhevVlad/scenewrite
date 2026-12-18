@@ -12,3 +12,7 @@ Work with a locally available trainer and record its version, configuration, see
 - Evaluate the exported scene after reloading it. Render working and reserved views separately, with the original camera intrinsics and pixel convention. Report raw poses and any pose-adjusted results separately. Compare against a nearest training image and an editable-scene render. Inspect the worst segment as well as mean PSNR and SSIM.
 - Test a smooth path near the capture, then change height or lateral offset one variable at a time. Record distance and viewing direction to training cameras. Check missing surfaces and floating detail. Without a photograph on the novel route this is a visual stress test.
 - Use splats to guide appearance. Keep calibrated geometry as the source for collision surfaces and simulated landmark coordinates.
+
+## Local handoff
+
+Use a distinct splats run for each training attempt. Reference the exact registered capture. Record the trainer version, seed, split, world normalization and checkpoints. Render evaluation views in a separate run so the selected model stays frozen. See [pipeline recipes](../../../docs/pipelines.md).

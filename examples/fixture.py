@@ -1,7 +1,7 @@
 """Create independent analytic observations of a centred cabinet."""
 import json
-from pathlib import Path
 import sys
+from pathlib import Path
 
 import numpy as np
 

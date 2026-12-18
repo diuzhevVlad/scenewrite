@@ -14,3 +14,7 @@ Use [the audit command](../../../README.md#compare-revisions) with the same came
 - Freeze a candidate before opening reserved masks. Any reserved view used to revise a model becomes development evidence. Report whether registration, scan, textures or hyperparameters used the same recordings.
 
 For a real XY tolerance claim use independent check coordinates excluded from fitting, state alignment uncertainty and report horizontal residuals by region. Synthetic self-consistency, scan fit and image similarity answer different questions.
+
+## Local handoff
+
+Use a new audit run per mesh revision and split. Link the exact camera export, reviewed evidence and mesh. Put acceptance decisions and exclusions in the run notes and update the project baseline only after review. See [pipeline recipes](../../../docs/pipelines.md).

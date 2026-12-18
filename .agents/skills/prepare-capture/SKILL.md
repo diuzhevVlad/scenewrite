@@ -11,4 +11,8 @@ Use the repository's [capture contract](../../../README.md#capture-contract). Pr
 - Pick a metric world frame. Verify scale against a known distance, or mark the model scale as provisional. Transform both cloud and poses by the same world alignment. Check seams at doorways and loop closures, including along the corridor axis.
 - Use exposure time when available. Interpolate translation and rotation (SLERP) within the valid time range. Check several moving views in both directions for delay. On a moving head interpolate each dynamic link. For world_from_camera compose world_from_lidar × inverse(base_from_lidar) × base_from_camera.
 - Rectify once, accounting for cropping or resizing in K. Project static landmarks onto the actual pixels before modeling. A small timestamp gap alone says little about calibration.
-- Run `python3 scripts/prepare.py data/capture work/cameras.json`. Inspect coverage from multiple viewpoints for each important surface. Close camera centres can still see different objects. Record gaps, time offsets and calibration assumptions with the run.
+- Inspect coverage from multiple viewpoints for each important surface. Close camera centres can still see different objects. Record gaps, time offsets and calibration assumptions with the run.
+
+## Local handoff
+
+Register each session and calibration separately. Export cameras as a new poses run. Keep timing diagnostics, transforms, clock domains and rejected frames with their source stage. See [pipeline recipes](../../../docs/pipelines.md).

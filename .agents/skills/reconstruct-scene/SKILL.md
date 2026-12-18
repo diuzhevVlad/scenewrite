@@ -14,3 +14,7 @@ Start from [the blockout example](../../../examples/room.json) or a saved editab
 5. For synthetic datasets export the exact K, OpenCV camera-to-world pose, units, frame ID and depth convention. Distinguish camera Z from ray length. Treat first-surface depth through glass separately. Check known 3D corners against rendered pixels.
 
 Keep the reference scan out of the production mesh. Reopen the saved file and verify that it renders with reference layers removed.
+
+## Local handoff
+
+Reference registered cameras and versioned parts by ID. Use a new build run for each revision. For manual Blender edits, save a copy and register it with a note linking the parent scene. See [pipeline recipes](../../../docs/pipelines.md).

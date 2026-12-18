@@ -1,8 +1,8 @@
 """Audit a saved Blender scene against optional XYZ points and reviewed part masks."""
 import argparse
 import json
-from pathlib import Path
 import sys
+from pathlib import Path
 
 import bpy
 import numpy as np
