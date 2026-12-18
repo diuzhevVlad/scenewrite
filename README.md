@@ -2,7 +2,7 @@
 
 **Build an editable Blender scene from registered photos or robot scans.** Check where the geometry disagrees with the evidence, change one object and compare both versions from the same cameras.
 
-[Quickstart](docs/guide.md) · [Optional tools](docs/tools.md) · [Camera formats](docs/cameras.md) · [Pipeline recipes](docs/pipelines.md) · [Agent skills](docs/guide.md#project-skills)
+[Quickstart](docs/guide.md) · [Optional tools](docs/tools.md) · [Camera formats](docs/cameras.md) · [Pipeline recipes](docs/pipelines.md) · [Agent skills](docs/guide.md#project-skills) · [Contribute](CONTRIBUTING.md)
 
 ### Try it on a cabinet
 
@@ -26,5 +26,9 @@ uv run --locked scenewrite setup rosbags colmap
 ```
 
 [BlenderProc, SAM, GLIM and gsplat](docs/tools.md) are optional. [See how geometry and appearance are checked](docs/fitting.md).
+
+### Contribute
+
+Found a difficult scene or a tool that fails on your machine? [Report it](https://github.com/diuzhevVlad/scenewrite/issues/new) or [start with a small test or adapter](CONTRIBUTING.md). See the [box fitting benchmark](docs/benchmark.md) for a worked example.
 
 [MIT](LICENSE) · [Agent instructions](AGENTS.md) · [Credits](docs/guide.md#scope-and-credits)

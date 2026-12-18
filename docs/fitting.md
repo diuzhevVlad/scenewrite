@@ -9,12 +9,30 @@ For example, the synthetic cabinet in [the demo](../examples/demo.py) is 12 cm t
 | Evidence | Implemented | Potential next use |
 |---|---|---|
 | Camera pose | Import calibrated camera matrices and check Blender projection | Refine a suspect pose on separate static landmarks before editing objects |
-| Segmentation | Compare rendered first-hit part IDs with reviewed boolean masks. [SAM example](../examples/sam_mask.py) proposes masks | Optimize object translation and dimensions against silhouettes across several views |
-| Geometry | Measure median and 90th percentile distance from scan points to the mesh | Compare registered depth and scan normals to constrain visible faces |
-| BlenderProc | [Small render test](../examples/blenderproc_passes.py) exports class labels, camera Z, normals, K and camera-to-world pose | Feed matched passes into a numerical fitting loop |
+| Segmentation | Compare rendered first-hit part IDs with reviewed boolean masks. [SAM example](../examples/sam_mask.py) proposes masks | Refine dimensions using visible silhouettes across several views |
+| Geometry | Measure scan-to-mesh distance and optionally fit a fixed box in XY | Compare registered depth and scan normals to constrain visible faces |
+| BlenderProc | [Small render test](../examples/blenderproc_passes.py) exports class labels, camera Z, normals, K and camera-to-world pose | Add depth and normals to the fitting objective |
 | Appearance | Render simple material colours and retain registered images for review | Fit albedo, UVs, lights or roughness with geometry fixed |
 
-The current production audit uses Blender mesh ray casting and a spatial index. It runs without BlenderProc. Only the synthetic example performs a parameter update. The project has no general inverse renderer or automatic texture optimizer.
+The default audit uses Blender mesh ray casting and a spatial index. It runs without BlenderProc. The [benchmark](benchmark.md) uses BlenderProc to generate RGB inputs and held-out labels. The optimizer uses NumPy and the camera matrices. Depth, normals and appearance fitting remain future work.
+
+## Try a proposal
+
+The [experimental solver](../scenewrite/fit.py) translates one axis-aligned box in XY by up to 25 cm per axis. Keep the dimensions, orientation, Z coordinate and cameras fixed. Use [the demo](guide.md#try-the-offline-demo) to create `work/first`, then run these commands once in that project with Blender on PATH.
+
+```bash
+uv run --locked scenewrite -p work/first run propose --expect candidate.json -- \
+  python @scripts/propose.py @original @poses-001/cameras.json 3 @capture/xyz.npy @capture candidate.json
+uv run --locked scenewrite -p work/first run build --expect model/scene.blend -- \
+  blender -b --factory-startup --python-exit-code 1 -P @scripts/build.py -- \
+  @propose-001/candidate.json @poses-001/cameras.json model
+```
+
+[The proposal script](../scripts/propose.py) reads points for just the requested part in world metres and at least two working masks named `FRAME-PART.npy` at camera resolution. It skips reserved frames and writes a new parts file. Review the association first. The script rejects a view with fewer than ten in-frame scan points or a set with less than 50% median point support inside the masks. Occlusion, clutter or calibration errors can trigger this heuristic.
+
+The search uses 11 × 11 grids with 50, 10 and 2 mm steps. It adds mean absolute point-to-box surface distance capped at 50 mm to one quarter of the mean projected rectangle edge error. Edge errors use focal length and mean box depth to approximate metres and are capped at 160 mm. A stray mask pixel can move an edge. Review the candidate from other views before accepting it.
+
+On the clean cabinet demo the proposal corrected X but introduced a 10 mm Y offset. Both working masks still scored perfect overlap at that resolution. The original midpoint correction recovers the exact centre on this fixture and remains the default.
 
 ## Example workflow for a lab desk
 
