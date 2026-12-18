@@ -1,6 +1,12 @@
 # SceneWrite
 
-Use the relevant [project skill](.agents/skills/) for captures, modeling, splats and verification. See the [camera contract](README.md#capture-contract) and [pipeline recipes](docs/pipelines.md).
+Use the relevant [project skill](.agents/skills/) for captures, modeling, splats and verification. See the [camera contract](docs/cameras.md#capture-contract) and [pipeline recipes](docs/pipelines.md).
+
+## Choose tools
+
+- Read [optional environments](docs/tools.md). Run `scenewrite doctor TOOL --json` for the relevant profile. Use `setup TOOL --dry-run` to see the isolated installation plan. Keep external packages out of the core environment. Download checkpoints only when needed.
+- Confirm real capabilities with a small run. The BlenderProc version check tests its launcher, the SAM check tests the runtime, and the GLIM check tests the container. For fitting, distinguish generated labels from measured evidence. See [fitting](docs/fitting.md).
+- For a nested step use `scenewrite -p PROJECT run STAGE --expect FILE -- scenewrite tool PROFILE -- ...`. Register the script and its inputs before the run. Record tool versions and model identifiers in the notes.
 
 ## Start or resume
 

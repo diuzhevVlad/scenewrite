@@ -5,7 +5,7 @@ description: Test SceneWrite Blender revisions against registered point clouds a
 
 # Verify a scene
 
-Use [the audit command](../../../README.md#compare-revisions) with the same cameras, part IDs, mask definitions and scan crop across revisions. Preserve the baseline. Compare working views first.
+Use [the audit command](../../../docs/pipelines.md#editable-mesh-and-audit) with the same cameras, part IDs, mask definitions and scan crop across revisions. Preserve the baseline. Compare working views first.
 
 - Review projected static landmarks. Similar displacements on unrelated objects suggest registration, lens or timing errors. Fix those before deforming meshes.
 - Rank parts by missed and extra pixels and inspect their visible boundaries in two useful views. A missing object can lower overlap for a different object through occlusion. Mark unobservable parts as unresolved.

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="246" viewBox="0 0 1160 246" role="img" aria-labelledby="title description">
+  <title id="title">SceneWrite</title>
+  <desc id="description">A measured room takes shape from points, wireframes and solid surfaces.</desc>
+  <defs>
+    <linearGradient id="dark" x2="1" y2=".24">
+      <stop stop-color="#0b1627"/><stop offset="1" stop-color="#16324b"/>
+    </linearGradient>
+    <pattern id="grid" width="48" height="24" patternUnits="userSpaceOnUse">
+      <path d="M0 0 48 24M48 0 0 24" fill="none" stroke="#93d5fd" stroke-opacity=".13"/>
+    </pattern>
+    <pattern id="dots" width="9" height="9" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="1.25" fill="#6ce8c8"/>
+    </pattern>
+    <linearGradient id="fade"><stop stop-color="white" stop-opacity="0"/><stop offset="1" stop-color="white"/></linearGradient>
+    <mask id="m"><rect width="540" height="246" x="540" fill="url(#fade)"/></mask>
+  </defs>
+  <rect width="1160" height="246" rx="18" fill="url(#dark)"/>
+  <rect x="540" width="540" height="246" fill="url(#grid)" mask="url(#m)"/>
+  <g font-family="DejaVu Sans,Arial,sans-serif">
+    <text x="54" y="126" font-weight="700" font-size="75" letter-spacing="-4" fill="#f3f8ff">Scene<tspan fill="#6ce8c8">Write</tspan></text>
+    <text x="58" y="174" font-size="23" letter-spacing=".6" fill="#c2d4e4">From observations to editable scenes</text>
+  </g>
+  <g stroke-linejoin="round" stroke-width="1.6" stroke="#82e2d5">
+    <path d="M690 145 853 64 1027 151 864 232Z" fill="#18374a"/>
+    <path d="M690 145V65L853 12V64Z" fill="url(#dots)" opacity=".8"/>
+    <path d="M853 12 1027 99V151L853 64Z" fill="#2a5765"/>
+    <path d="M690 145 853 64 1027 151 864 232Z" fill="url(#grid)"/>
+    <path d="M975 90 1013 109V144L975 125Z" fill="#132d40"/>
+    <path d="M881 43 940 72V95L881 66Z" fill="#0e263a" stroke="#99b8d5"/>
+    <path d="M912 59V81M881 55 940 84" stroke="#99b8d5"/>
+    <g stroke="#a8c1da" stroke-dasharray="4 5" fill="none">
+      <path d="M690 158 864 245 1027 164M676 146V65M1042 96V154"/>
+    </g>
+    <g stroke="#7ee8d0">
+      <path d="M765 135 827 104 882 131 820 162Z" fill="#6ce8c8"/>
+      <path d="M765 135V108L827 77V104Z" fill="url(#dots)"/>
+      <path d="M765 108 827 77 882 104 820 135Z" fill="#294f60"/>
+      <path d="M765 108V135L820 162V135Z" fill="#2e726f"/>
+      <path d="M820 135V162L882 131V104Z" fill="#225563"/>
+    </g>
+    <g stroke="#ffbc7a">
+      <path d="M866 118V150M924 147V179M928 87V119M981 113V144" stroke-width="4"/>
+      <path d="M861 116 922 86 983 116 922 147Z" fill="#e69f63"/>
+      <path d="M861 116V121L922 152V147Z" fill="#99522c"/>
+      <path d="M922 147 983 116V121L922 152Z" fill="#c77749"/>
+    </g>
+    <g fill="#79eccf" stroke="none"><circle cx="690" cy="145" r="4"/><circle cx="853" cy="12" r="4"/><circle cx="864" cy="232" r="4"/><circle cx="1027" cy="151" r="4"/></g>
+  </g>
+</svg>

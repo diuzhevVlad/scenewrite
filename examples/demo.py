@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import os
 import shutil
 import sys
 from pathlib import Path
@@ -132,5 +133,5 @@ def run(args):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
-    parser.add_argument("--blender", default="blender")
+    parser.add_argument("--blender", default=os.getenv("SCENEWRITE_BLENDER", "blender"))
     run(parser.parse_args())

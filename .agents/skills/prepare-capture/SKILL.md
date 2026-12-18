@@ -5,7 +5,7 @@ description: Prepare registered cameras and scan evidence for SceneWrite from RO
 
 # Prepare a capture
 
-Use the repository's [capture contract](../../../README.md#capture-contract). Preserve the source timestamps and frame IDs alongside each export.
+Use the repository's [capture contract](../../../docs/cameras.md#capture-contract). Preserve the source timestamps and frame IDs alongside each export.
 
 - Split the data before registration if an independent test is needed. If a SLAM graph or scan spans the split, disclose that dependence. Prefer continuous intervals or a separate pass over scattered adjacent frames.
 - Pick a metric world frame. Verify scale against a known distance, or mark the model scale as provisional. Transform both cloud and poses by the same world alignment. Check seams at doorways and loop closures, including along the corridor axis.

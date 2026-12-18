@@ -5,7 +5,7 @@ description: Plan or run a Gaussian splatting reference with an existing trainer
 
 # Train a visual reference
 
-Work with a locally available trainer and record its version, configuration, seed and output coordinate transform. SceneWrite provides the [camera contract](../../../README.md#capture-contract). Training requires an external implementation.
+Work with a locally available trainer and record its version, configuration, seed and output coordinate transform. SceneWrite provides the [camera contract](../../../docs/cameras.md#capture-contract). Training requires an external implementation.
 
 - Use separate models for recordings with changed lighting, open doors or moved furniture. Start with one overlapping segment. Preserve metres and the same world frame as the mesh. Invert c2w for a renderer expecting world-to-camera matrices.
 - Initialize from a cropped and downsampled cloud. Check real visibility before projecting training colours. Use working frames for colour, depth supervision and pose optimization. Keep unmodified poses for matched comparisons.

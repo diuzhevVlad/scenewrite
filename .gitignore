@@ -238,3 +238,8 @@ __marimo__/
 *.npz
 *.pt
 *.safetensors
+
+# Isolated optional tool environments
+/.tools/
+*.pth
+*.ckpt
