@@ -1,0 +1,3 @@
+interface:
+  display_name: "Train Splats"
+  short_description: "Train and evaluate a separate Gaussian scene reference"

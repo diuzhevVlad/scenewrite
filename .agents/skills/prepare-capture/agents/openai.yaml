@@ -1,0 +1,3 @@
+interface:
+  display_name: "Prepare Capture"
+  short_description: "Prepare calibrated camera poses and LiDAR evidence"

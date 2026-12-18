@@ -221,3 +221,20 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local evidence and generated artifacts
+/data/
+/work/
+/runs/
+*.bag
+*.db3
+*.mcap
+*.h264
+*.blend*
+*.ply
+*.pcd
+*.las
+*.npy
+*.npz
+*.pt
+*.safetensors

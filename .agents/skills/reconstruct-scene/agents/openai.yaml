@@ -1,0 +1,3 @@
+interface:
+  display_name: "Reconstruct Scene"
+  short_description: "Build editable Blender scenes from registered views"

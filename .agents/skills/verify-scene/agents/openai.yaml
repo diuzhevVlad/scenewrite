@@ -1,0 +1,3 @@
+interface:
+  display_name: "Verify Scene"
+  short_description: "Compare mesh geometry and visible parts across views"

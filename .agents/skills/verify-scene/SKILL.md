@@ -1,0 +1,16 @@
+---
+name: verify-scene
+description: Test SceneWrite Blender revisions against registered point clouds and visible object masks. Use to localize geometric discrepancies, compare candidates, and report limits of held-out results.
+---
+
+# Verify a scene
+
+Use [the audit command](../../../README.md#compare-revisions) with the same cameras, part IDs, mask definitions and scan crop across revisions. Preserve the baseline. Compare working views first.
+
+- Review projected static landmarks. Similar displacements on unrelated objects suggest registration, lens or timing errors. Fix those before deforming meshes.
+- Rank parts by missed and extra pixels and inspect their visible boundaries in two useful views. A missing object can lower overlap for a different object through occlusion. Mark unobservable parts as unresolved.
+- Check median and upper-tail point-to-mesh errors. A one-way distance ignores invented surfaces without nearby returns. Check additional geometry against free space, visibility or independent survey data where available.
+- Change one supported parameter at a time. Compare the same frames, including a wider view. Retain the previous version if a gain in appearance breaks a measured constraint.
+- Freeze a candidate before opening reserved masks. Any reserved view used to revise a model becomes development evidence. Report whether registration, scan, textures or hyperparameters used the same recordings.
+
+For a real XY tolerance claim use independent check coordinates excluded from fitting, state alignment uncertainty and report horizontal residuals by region. Synthetic self-consistency, scan fit and image similarity answer different questions.
