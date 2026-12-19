@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "scenewrite"
-version = "0.3.0"
+version = "0.4.0"
 description = "Local reconstruction runs, calibrated cameras and editable Blender scenes"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -14,7 +14,7 @@ dependencies = ["numpy>=1.23.5"]
 scenewrite = "scenewrite.cli:main"
 
 [tool.setuptools]
-packages = ["scenewrite"]
+packages = ["scenewrite", "scenewrite.flight"]
 
 [tool.ruff]
 target-version = "py310"

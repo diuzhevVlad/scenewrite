@@ -34,6 +34,10 @@ PACKAGES = {
         "torch==2.4.1",
         "numpy==1.26.4",
         "plyfile==1.1.3",
+        "scipy==1.15.3",
+        "opencv-python-headless==4.11.0.86",
+        "embreex==4.4.0.post1",
+        "moderngl==5.12.0",
         "packaging==24.2",
         "setuptools==78.1.0",
         "gsplat @ https://github.com/nerfstudio-project/gsplat/releases/download/v1.5.3/gsplat-1.5.3%2Bpt24cu121-cp310-cp310-linux_x86_64.whl",
@@ -64,7 +68,8 @@ CHECKS = {
 from segment_anything import SamPredictor, sam_model_registry
 torchvision.ops.nms(torch.zeros(1,4), torch.ones(1), .5)
 print('SAM ViT-B, torch',torch.__version__, 'CPU')""",
-    "gsplat": """import torch,gsplat
+    "gsplat": """import torch,gsplat,cv2,scipy,moderngl
+from embreex import rtcore_scene
 if not torch.cuda.is_available():
     raise RuntimeError('No CUDA device visible to PyTorch')
 from gsplat import rasterization

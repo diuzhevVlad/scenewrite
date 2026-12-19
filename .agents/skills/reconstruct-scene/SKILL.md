@@ -12,6 +12,8 @@ description: Construct or refine editable Blender geometry from aligned scans an
 - Check `result.json` and native reports. Inspect unresolved findings, missing coverage, texture dependencies and editability. Treat generated geometry as a candidate. Record remaining uncertainty even if the native review passes.
 - For a small controlled revision, start from [the blockout example](../../../examples/room.json) or a saved editable scene.
 
+Use [flight assemble or extract](../../../docs/flight.md) for registered static parts or an animated Blender camera. Verify the reloaded camera path and record inferred connections, linked assets and geometry limitations.
+
 ## Modeling checks
 
 Keep one stable numeric part_id per object or logical assembly. Track each part's supporting frames, measured dimensions, inferred dimensions and uncertainties in a local table.

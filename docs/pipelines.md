@@ -17,9 +17,13 @@ A Gaussian PLY and an XYZ scan can have the same extension. Set `--kind` and rec
 
 Use the [AHA-3D recipe](reconstruction.md) for registered images with a metric point cloud, a prepared Pi3X bundle or an existing Blender scene to evaluate. The built-in commands record `plan`, `reconstruct` and `evaluate` runs directly. Use an explicit revision like `@reconstruct-001/scene.blend` for comparisons. Keep independent regions, states and calibration changes in separate registered inputs.
 
+## Synthetic flights
+
+[Assemble registered scenes and compare three renderers](flight.md) with a disjoint training pool, a test trajectory and separate probe cameras.
+
 ## Running external tools
 
-Use an activated SceneWrite environment from the repository root. Start a project with `scenewrite init work/site`. For the bundled GLIM runner see [GLIM mapping](tools.md#glim-mapping). The following examples show the **interface to your own tools**. Replace paths and commands with the ones your installed packages support. The runner itself does no SLAM or training.
+Use an activated SceneWrite environment from the repository root. Start a project with `scenewrite init work/site`. For the bundled GLIM runner see [GLIM mapping](tools.md#glim-mapping). The following examples show the **interface to your own tools**. Replace paths and commands with the ones your installed packages support. For synthetic Gaussian training, use the dedicated flight commands above.
 
 ```bash
 scenewrite -p work/site add bag /archive/pass-01 --kind rosbag2 --note "First pass"

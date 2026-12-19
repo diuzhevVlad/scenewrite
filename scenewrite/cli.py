@@ -4,7 +4,7 @@ import argparse
 import sys
 from pathlib import Path
 
-from . import pipeline, tools
+from . import flight, pipeline, tools
 from . import workspace as ws
 
 
@@ -72,6 +72,11 @@ def main(argv: list[str] | None = None) -> int:
     pipeline.options(
         actions.add_parser("evaluate", help="score a scene from reserved cameras"), "evaluate"
     )
+    route = actions.add_parser(
+        "flight", help="assemble, sample, train or compare novel views (see docs/flight.md)"
+    )
+    route.add_argument("step", choices=flight.OUTPUTS)
+    route.add_argument("arguments", nargs=argparse.REMAINDER)
     args = list(sys.argv[1:] if argv is None else argv)
     split = args.index("--") if "--" in args else len(args)
     opts = parser.parse_args(args[:split])
@@ -98,6 +103,9 @@ def main(argv: list[str] | None = None) -> int:
 
             export(opts.source, opts.output, opts.format, opts.reserve, opts.scale)
             return 0
+        if opts.action == "flight" and opts.arguments in (["--help"], ["-h"]):
+            print(f"scenewrite flight {opts.step} {flight.USAGE[opts.step]}")
+            return 0
         root = opts.project.resolve()
         if (
             not (root / "project.json").is_file()
@@ -112,6 +120,8 @@ def main(argv: list[str] | None = None) -> int:
             print(ws.resolve(root, opts.reference))
         elif opts.action == "status":
             print(ws.index(root), end="")
+        elif opts.action == "flight":
+            return flight.run(root, opts.step, opts.arguments)
         elif opts.action == "run":
             return ws.run(root, opts.stage, args[split + 1 :], opts.expect, opts.frame, opts.note)
     except (OSError, ValueError, KeyError, TypeError, IndexError) as exc:

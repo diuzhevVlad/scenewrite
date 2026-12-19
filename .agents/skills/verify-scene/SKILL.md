@@ -17,6 +17,8 @@ For part-level diagnostics use [the audit command](../../../docs/pipelines.md#ed
 
 For a real XY tolerance claim use independent check coordinates excluded from fitting, state alignment uncertainty and report horizontal residuals by region. Synthetic self-consistency, scan fit and image similarity answer different questions.
 
+For synthetic flights, [compare raw frames](../../../docs/flight.md) with matching poses and source indices. Keep a second set of cameras unopened until the model and projection inputs are frozen. Report the worst view and label any path used for coverage tuning as development data.
+
 ## Local handoff
 
 Use a new audit run per mesh revision and split. Link the exact camera export, reviewed evidence and mesh. Put acceptance decisions and exclusions in the run notes and update the project baseline only after review. See [pipeline recipes](../../../docs/pipelines.md).
