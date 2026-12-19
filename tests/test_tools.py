@@ -20,6 +20,10 @@ class ToolTests(unittest.TestCase):
         env = patch.dict(os.environ, {"SCENEWRITE_TOOLS": str(self.root)})
         env.start()
         self.addCleanup(env.stop)
+        # A developer may already be reusing external model environments.
+        for profile in ("AHA3D", "SAM3"):
+            os.environ.pop(f"SCENEWRITE_{profile}_PYTHON", None)
+        os.environ.pop("SCENEWRITE_SAM3_CHECKPOINT", None)
 
     def test_preview_has_no_side_effects(self):
         with patch("subprocess.run") as run, redirect_stdout(io.StringIO()) as out:
