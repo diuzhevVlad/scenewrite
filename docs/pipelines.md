@@ -13,6 +13,10 @@ Create a project for one reconstruction target. Name each recording, calibration
 
 A Gaussian PLY and an XYZ scan can have the same extension. Set `--kind` and record their distinct meanings. For TUM describe the child frame, time origin and quaternion order. For depth record ray length versus camera Z, units, invalid values and alignment. The `--frame` field documents coordinates. It does not transform them.
 
+## Agent reconstruction and evaluation
+
+Use the [AHA-3D recipe](reconstruction.md) for registered images with a metric point cloud, a prepared Pi3X bundle or an existing Blender scene to evaluate. The built-in commands record `plan`, `reconstruct` and `evaluate` runs directly. Use an explicit revision like `@reconstruct-001/scene.blend` for comparisons. Keep independent regions, states and calibration changes in separate registered inputs.
+
 ## Running external tools
 
 Use an activated SceneWrite environment from the repository root. Start a project with `scenewrite init work/site`. For the bundled GLIM runner see [GLIM mapping](tools.md#glim-mapping). The following examples show the **interface to your own tools**. Replace paths and commands with the ones your installed packages support. The runner itself does no SLAM or training.

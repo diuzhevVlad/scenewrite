@@ -75,6 +75,6 @@ The runner passes arguments directly without a shell. Arguments beginning with `
 
 ## Scope and credits
 
-See [optional environments](tools.md) for ROS decoding, SLAM, splat rasterization, masking and BlenderProc. Training requires a trainer. The wheel contains the CLI and camera adapters. Use the repository checkout for the Blender scripts, demo and agent skills. Run tests with `python -m unittest discover -s tests`.
+See [optional environments](tools.md) for ROS decoding, SLAM, splat rasterization, masking and BlenderProc. Training requires a trainer. The wheel contains the CLI, camera adapters and [AHA integration and evaluation scripts](reconstruction.md). Use the repository checkout for the separate blockout and audit scripts, demos and agent skills. Run tests with `python -m unittest discover -s tests`.
 
 Inspired by [Mistral-Yu's Blender reconstruction workflow](https://github.com/Mistral-Yu/llm-assisted-3d-reconstruction-in-blender), particularly its part-level review and separation of working and reserved views. [MIT license](../LICENSE)

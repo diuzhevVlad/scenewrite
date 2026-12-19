@@ -13,7 +13,7 @@ def require(condition, message: str) -> None:
         raise ValueError(message)
 
 
-def validate(model: dict) -> None:
+def validate(model: dict, *, evaluation: bool = False) -> None:
     w, h = model["size"]
     require(all(type(i) is int and i > 0 for i in (w, h)), "Invalid resolution")
     K = np.asarray(model["K"], dtype=float)
@@ -32,7 +32,9 @@ def validate(model: dict) -> None:
         "Need unique integer frame IDs",
     )
     hold = [v["hold"] for v in views]
-    require(all(type(g) is int and g >= 0 for g in hold) and 0 in hold, "Invalid split")
+    require(
+        all(type(g) is int and g >= 0 for g in hold) and (evaluation or 0 in hold), "Invalid split"
+    )
     times = [v.get("time") for v in views]
     if any(t is not None for t in times):
         require(
@@ -56,7 +58,7 @@ def validate(model: dict) -> None:
     )
 
 
-def prepare(root: Path) -> dict:
+def prepare(root: Path, *, evaluation: bool = False) -> dict:
     w, h = json.loads((root / "config.json").read_text())["size"]
     with np.load(root / "poses.npz", allow_pickle=False) as data:
         K, poses, times, frames, hold = (data[k] for k in ("K", "c2w", "time", "frame", "hold"))
@@ -77,7 +79,7 @@ def prepare(root: Path) -> dict:
             for f, t, g, pose in zip(frames, times, hold, poses, strict=True)
         ],
     }
-    validate(model)
+    validate(model, evaluation=evaluation)
     if (root / "rgb.npy").is_file():
         rgb = np.load(root / "rgb.npy", mmap_mode="r")
         require(rgb.shape == (n, h, w, 3) and rgb.dtype == np.uint8, "Unexpected RGB format")

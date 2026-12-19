@@ -14,8 +14,11 @@ import tempfile
 import urllib.request
 from pathlib import Path
 
+from . import backends
+
 # Keep the torch pair matched to the upstream compiled extension.
 PACKAGES = {
+    "sam3": backends.SAM3_PACKAGES,
     "rosbags": ["rosbags==0.11.11"],
     "colmap": ["pycolmap==3.13.0"],
     "blenderproc": ["blenderproc==2.8.0", "setuptools<81", "numpy==1.26.4"],
@@ -40,7 +43,7 @@ IMAGES = {
     "glim": "koide3/glim_ros2@sha256:c94b84fe0eb2b5398fc6601dffbcbfdbbd572cc173154edd2eac53c096c014f5",
     "glim-gpu": "koide3/glim_ros2@sha256:fef67fa47529ba9279400fc41a914df030a1c8ec9a466512be76c9dfe06bc70a",
 }
-PROFILES = (*PACKAGES, *IMAGES)
+PROFILES = ("aha3d", *PACKAGES, *IMAGES)
 SAM_FILE = "sam_vit_b_01ec64.pth"
 SAM_SHA256 = "ec2df62732614e57411cdcf32a23ffdf28910380d03139ee0f4fcbe91eb8c912"
 # Blender 4.2 ships its own NumPy. Keep pip from replacing it with a newer ABI.
@@ -53,6 +56,8 @@ tifffile==2024.7.2
 opencv-contrib-python==4.10.0.82
 """
 CHECKS = {
+    "aha3d": backends.AHA_CHECK,
+    "sam3": backends.SAM3_CHECK,
     "rosbags": "from rosbags.highlevel import AnyReader; from importlib.metadata import version; print('rosbags',version('rosbags'))",
     "colmap": "import pycolmap as c; c.Reconstruction(); print('pycolmap', c.__version__)",
     "sam": """import torch, torchvision
@@ -86,6 +91,10 @@ def home() -> Path:
 
 
 def program(name: str, binary: str = "python") -> str:
+    if name in ("aha3d", "sam3") and binary == "python":
+        external = os.getenv(f"SCENEWRITE_{name.upper()}_PYTHON")
+        if external:
+            return str(Path(external).expanduser().absolute())
     if os.name == "nt":
         return str(home() / name / "Scripts" / (binary + ".exe"))
     return str(home() / name / "bin" / binary)
@@ -129,6 +138,8 @@ def digest(path: Path) -> str:
 def install_plan(name: str) -> list[list[str]]:
     if name in IMAGES:
         return [["docker", "pull", IMAGES[name]]]
+    if name in ("aha3d", "sam3") and os.getenv(f"SCENEWRITE_{name.upper()}_PYTHON"):
+        return []
     commands = []
     folder = home() / name
     if not (folder / "pyvenv.cfg").is_file():
@@ -139,23 +150,28 @@ def install_plan(name: str) -> list[list[str]]:
         commands.append(
             ["uv", "venv", "--python", "3.10" if name == "gsplat" else "3.12", str(folder)]
         )
+    if name == "aha3d":
+        return commands + backends.aha_plan(home(), program(name))
     commands.append(["uv", "pip", "install", "--python", program(name), *PACKAGES[name]])
     return commands
 
 
 def setup(names: list[str], dry_run: bool, weights: bool) -> int:
-    if weights and "sam" not in names:
-        raise ValueError("--weights requires sam")
+    if weights and not {"sam", "sam3"}.intersection(names):
+        raise ValueError("--weights requires sam or sam3")
     for name in names:
         if (
             not dry_run
-            and name in ("gsplat", "sam", *IMAGES)
+            and name in ("gsplat", "sam", "aha3d", "sam3", *IMAGES)
             and (sys.platform, platform.machine()) != ("linux", "x86_64")
         ):
             raise ValueError(
                 f"{name} setup targets Linux x86_64. See docs/tools.md for external environments."
             )
-        for cmd in install_plan(name):
+        commands = install_plan(name)
+        if name == "sam3" and weights:
+            commands.append(backends.weights_command(program(name), home()))
+        for cmd in commands:
             print(shlex.join(cmd), flush=True)
             if dry_run:
                 continue
@@ -214,6 +230,17 @@ def doctor(names: list[str], as_json: bool) -> int:
                 info = info.splitlines()[0]
             if ok and name == "blenderproc":
                 info += " launcher only. Run the passes example to test Blender."
+            if ok and name == "sam3":
+                info += " · " + (
+                    "checkpoint present"
+                    if backends.sam3_checkpoint(home()).is_file()
+                    else "no checkpoint, run setup sam3 --weights after Hub login"
+                )
+            if ok and name == "aha3d":
+                for command in ("codex", "Xvfb"):
+                    info += f" · {command} " + (
+                        "found" if shutil.which(command) else "missing (needed for live runs)"
+                    )
             if ok and name == "sam":
                 info += " · " + (
                     "checkpoint present"
@@ -243,6 +270,10 @@ def launch(name: str, args: list[str]) -> int:
     if not Path(binary).is_file():
         raise ValueError(f"Run scenewrite setup {name} first.")
     env = os.environ.copy()
+    if name == "aha3d":
+        args = ["-m", "aha3d", *args]
+    if name == "sam3":
+        env["SCENEWRITE_SAM3_CHECKPOINT"] = str(backends.sam3_checkpoint(home()))
     if name == "sam":
         env["SCENEWRITE_SAM_CHECKPOINT"] = str(checkpoint())
     if name == "blenderproc" and args and args[0] in ("run", "debug", "quickstart"):

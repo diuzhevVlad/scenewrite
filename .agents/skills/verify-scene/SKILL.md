@@ -5,7 +5,9 @@ description: Test SceneWrite Blender revisions against registered point clouds a
 
 # Verify a scene
 
-Use [the audit command](../../../docs/pipelines.md#editable-mesh-and-audit) with the same cameras, part IDs, mask definitions and scan crop across revisions. Preserve the baseline. Compare working views first.
+For a frozen scene with calibrated RGB, use [evaluate](../../../docs/reconstruction.md#verify-a-revision) with an explicit scene revision. Match camera IDs, device, render settings and color management across candidates. Add `--depth` for an aligned metric scan. Inspect image pairs, ray hit counts and errors per view and hold group. Flag low coverage, correlated views and visible failures. A low error on a handful of hits cannot establish completeness. For prepared Pi3X input, check alignment with a separately registered validation capture first.
+
+For part-level diagnostics use [the audit command](../../../docs/pipelines.md#editable-mesh-and-audit) with the same cameras, part IDs, mask definitions and scan crop across revisions. Preserve the baseline. Compare working views first.
 
 - Review projected static landmarks. Similar displacements on unrelated objects suggest registration, lens or timing errors. Fix those before deforming meshes.
 - Rank parts by missed and extra pixels and inspect their visible boundaries in two useful views. A missing object can lower overlap for a different object through occlusion. Mark unobservable parts as unresolved.

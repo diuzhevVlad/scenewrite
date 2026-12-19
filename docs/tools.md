@@ -26,6 +26,8 @@ Without activation, prefix each command with `uv run --locked`. The CLI chooses 
 | Work with SfM models | `scenewrite setup colmap` | Create an empty [PyCOLMAP](https://colmap.github.io/pycolmap/) 3.13 reconstruction. The standalone COLMAP GUI is separate. Plain text imports need only the core |
 | CPU SLAM | `scenewrite setup glim` | Start the pinned ROS 2 Humble container offline and locate the GLIM bag executable |
 | GPU SLAM | `scenewrite setup glim-gpu` | Also check NVIDIA device visibility inside the container |
+| [AHA-3D reconstruction and evaluation](reconstruction.md) | `scenewrite setup aha3d` | Check the pinned editable installation and dependencies. Report Codex CLI and Xvfb availability for live runs |
+| [SAM3 indoor structure](reconstruction.md#enable-sam3-for-indoor-structure) | `scenewrite setup sam3` | Check imports, vocabulary and CUDA. Add `--weights` after obtaining access |
 | Object masks | `scenewrite setup sam --weights` | Load [SAM](https://github.com/facebookresearch/segment-anything) and test the Torchvision operator. Checkpoint presence is reported separately |
 | Synthetic passes | `scenewrite setup blenderproc` | Check the [BlenderProc](https://github.com/DLR-RM/BlenderProc) 2.8 launcher. The first render installs a dedicated Blender 4.2.1 runtime and Python packages |
 | Gaussian rendering | `scenewrite setup gsplat` | Render one Gaussian on CUDA and differentiate its image with [gsplat](https://github.com/nerfstudio-project/gsplat) 1.5.3 |
@@ -34,7 +36,7 @@ Run `scenewrite doctor TOOL ... --json` before a long job. A failed runtime prob
 
 ### Platform and space
 
-The tested host is Linux x86_64 with an NVIDIA RTX 3080 Laptop GPU. Automated GLIM, SAM and gsplat installs target Linux x86_64. The core Python tests are separate from optional GPU tests. Other hosts can call an external program through `scenewrite run` or import its results. The examples below use a POSIX shell.
+The tested host is Linux x86_64 with an NVIDIA RTX 3080 Laptop GPU. Automated GLIM, AHA-3D, SAM, SAM3 and gsplat installs target Linux x86_64. The core Python tests are separate from optional GPU tests. Other hosts can call an external program through `scenewrite run` or import its results. The examples below use a POSIX shell.
 
 - The SAM profile uses Python 3.12 and CPU PyTorch 2.8. The optional official ViT-B checkpoint is about 358 MiB. Setup verifies its SHA-256. A custom file can be selected with `SCENEWRITE_SAM_CHECKPOINT` or the script's `--checkpoint`.
 - gsplat uses the upstream Python 3.10 wheel for PyTorch 2.4.1 and CUDA 12.1. Allow roughly 5 GiB plus download cache. Use a compatible NVIDIA driver. If your device requires a newer CUDA stack, run its own isolated trainer and register the outputs. The profile supplies the rasterizer and gradients. Dataset loaders and training recipes vary by trainer.

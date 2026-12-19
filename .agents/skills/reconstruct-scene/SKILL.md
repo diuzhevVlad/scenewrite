@@ -5,9 +5,18 @@ description: Construct or refine editable Blender geometry from aligned scans an
 
 # Reconstruct a scene
 
-Start from [the blockout example](../../../examples/room.json) or a saved editable scene. Keep one stable numeric part_id per object or logical assembly. Track each part's supporting frames, measured dimensions, inferred dimensions and uncertainties in a local table.
+## Choose a path
 
-1. Estimate floor, ceiling, long walls and openings from several height slices. Check wall thickness and door clearance from both sides. Preserve disagreement between sessions as alternate states when furniture moved.
+- For aligned observations, follow the [AHA-3D recipe](../../../docs/reconstruction.md). Inspect the dry run before spending model quota. Use the same options for the live run. Keep source IDs and world coordinates stable. Give each coherent region a short registered `--brief` with measured constraints, priority surfaces, dynamic exclusions and unresolved questions. Check overlap before merging regions.
+- For partial scans, standalone objects and open sites, leave shell fitting off. For enclosed spaces with clear multi-view support, compare an optional `--sam3` candidate with the default on working views. Never infer a floor or enclosure solely from the capture device.
+- Check `result.json` and native reports. Inspect unresolved findings, missing coverage, texture dependencies and editability. Treat generated geometry as a candidate. Record remaining uncertainty even if the native review passes.
+- For a small controlled revision, start from [the blockout example](../../../examples/room.json) or a saved editable scene.
+
+## Modeling checks
+
+Keep one stable numeric part_id per object or logical assembly. Track each part's supporting frames, measured dimensions, inferred dimensions and uncertainties in a local table.
+
+1. Identify fixed anchors and test their dimensions against several viewpoints. For interiors estimate floor, ceiling, long walls and openings from several height slices. Check wall thickness and door clearance from both sides. Preserve disagreement between sessions as alternate states when furniture moved.
 2. Build large objects before detailing them. The repository builder creates axis-aligned boxes. For rotated or curved parts, edit a copy in Blender or extend the generator. Preserve part_id and the calibrated cameras.
 3. Render working views with identical projection and compare contacts and silhouettes before adjusting textures. Check an oblique view for depth errors invisible head-on. Preserve dimensions supported by the scan.
 4. For materials, project only unobstructed patches onto UVs. Inspect a second angle for baked reflections or shadows. Record light placement separately from material colour.

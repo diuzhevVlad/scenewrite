@@ -4,7 +4,7 @@ import argparse
 import sys
 from pathlib import Path
 
-from . import tools
+from . import pipeline, tools
 from . import workspace as ws
 
 
@@ -24,7 +24,7 @@ def main(argv: list[str] | None = None) -> int:
     setup = actions.add_parser("setup", help="install selected tools into separate environments")
     setup.add_argument("profiles", nargs="+", choices=tools.PROFILES)
     setup.add_argument(
-        "--weights", action="store_true", help="also download the SAM ViT-B checkpoint"
+        "--weights", action="store_true", help="also fetch the selected SAM or gated SAM3 weights"
     )
     setup.add_argument(
         "--dry-run", action="store_true", help="print the plan without modifying anything"
@@ -66,6 +66,12 @@ def main(argv: list[str] | None = None) -> int:
     cameras.add_argument(
         "--scale", type=float, help="metres per source unit for imported translations"
     )
+    pipeline.options(
+        actions.add_parser("reconstruct", help="build an editable scene with AHA-3D"), "reconstruct"
+    )
+    pipeline.options(
+        actions.add_parser("evaluate", help="score a scene from reserved cameras"), "evaluate"
+    )
     args = list(sys.argv[1:] if argv is None else argv)
     split = args.index("--") if "--" in args else len(args)
     opts = parser.parse_args(args[:split])
@@ -98,6 +104,8 @@ def main(argv: list[str] | None = None) -> int:
             or ws.load(root / "project.json").get("schema") != 1
         ):
             raise ValueError(f"No SceneWrite project in {root}. Use init or -p DIRECTORY.")
+        if opts.action in {"reconstruct", "evaluate"}:
+            return pipeline.run(root, opts)
         if opts.action == "add":
             ws.add(root, opts.name, opts.path, opts.kind, opts.frame, opts.note)
         elif opts.action == "path":

@@ -25,6 +25,8 @@ uv run --locked scenewrite doctor
 uv run --locked scenewrite setup rosbags colmap
 ```
 
+[Reconstruct with AHA-3D](docs/reconstruction.md) from calibrated photos and a scan, or a prepared Pi3X bundle. Preview the inputs locally with `reconstruct --dry-run`. Live runs use Codex. [Evaluate a saved scene](docs/reconstruction.md#verify-a-revision) against reserved views without starting an agent. [See the validation results](docs/validation.md).
+
 [BlenderProc, SAM, GLIM and gsplat](docs/tools.md) are optional. [See how geometry and appearance are checked](docs/fitting.md).
 
 ### Contribute

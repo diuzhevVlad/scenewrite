@@ -16,7 +16,8 @@ Use the relevant [project skill](.agents/skills/) for captures, modeling, splats
 
 ## Run and document
 
-- For commands producing intermediate artifacts use `scenewrite -p PROJECT run STAGE --expect FILE -- COMMAND ...`. Refer to exact inputs and successful revisions as separate arguments such as `@capture` or `@slam-001/map`. Preserve the previous output. Record manual edits as new inputs with their parent and purpose.
+- For [AHA-3D or calibrated evaluation](docs/reconstruction.md), use the built-in tracked commands directly. Plan locally first. Live reconstruction uses an external model service and executes tools. Respect the project's data permissions and compute budget. Keep scene-specific instructions in a registered brief. Never include withheld answers.
+- For other commands producing intermediate artifacts use `scenewrite -p PROJECT run STAGE --expect FILE -- COMMAND ...`. Refer to exact inputs and successful revisions as separate arguments such as `@capture` or `@slam-001/map`. Preserve the previous output. Record manual edits as new inputs with their parent and purpose.
 - Direct native outputs into the run working directory. Limit scratch to disposable data. Keep logs, effective configuration, transforms, splits, checkpoints and metrics with their stage. Avoid arbitrary files in the repository root.
 - Put interpretation in the run's NOTES.md. Include assumptions, tool versions or environment, observations, acceptance decision, uncertainty and next action. Summarize the selected baseline and outstanding issues in project NOTES.md. INDEX.md is generated.
 - Freeze a candidate before opening reserved views. Document shared evidence and any validation view used to revise the candidate. Keep recordings, scans, weights, credentials, derived images and private paths out of commits.

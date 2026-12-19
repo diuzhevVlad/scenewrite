@@ -2,7 +2,7 @@
 
 ## Capture contract
 
-The runner can track arbitrary formats. Only the Blender camera bridge needs one fixed, rectified pinhole camera per export. It produces JSON with `size`, `K` and `views`. Each view has a unique integer `id`, a 4×4 `c2w` matrix and `hold` (0 working, positive reserved group). Image names and timestamps are retained where supported.
+The runner can track arbitrary formats. The Blender camera bridge and registered reconstruction each need one fixed, rectified pinhole camera per export. It produces JSON with `size`, `K` and `views`. Each view has a unique integer `id`, a 4×4 `c2w` matrix and `hold` (0 working, positive reserved group). Image names and timestamps are retained where supported.
 
 | Source | Input to `scenewrite cameras` | Details |
 |---|---|---|
